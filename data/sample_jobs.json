@@ -1,0 +1,398 @@
+[
+ {
+  "id": "j01",
+  "title": "Software Engineer Intern (LLM Agents)",
+  "company": "Aria AI",
+  "location": "Gurugram",
+  "remote": true,
+  "skills": [
+   "python",
+   "llm",
+   "agents",
+   "fastapi",
+   "tool use"
+  ],
+  "description": "Build LLM agents that call tools, keep memory across sessions and return structured outputs for a consumer product.",
+  "salary_lpa": 9,
+  "posted": "2026-11-20"
+ },
+ {
+  "id": "j02",
+  "title": "Backend Engineer (Python)",
+  "company": "Paynest",
+  "location": "Bengaluru",
+  "remote": false,
+  "skills": [
+   "python",
+   "fastapi",
+   "postgresql",
+   "docker",
+   "aws"
+  ],
+  "description": "Own payment APIs in Python and PostgreSQL, ship reliably to AWS with Docker and CI.",
+  "salary_lpa": 18,
+  "posted": "2026-11-10"
+ },
+ {
+  "id": "j03",
+  "title": "ML Engineer, Recommendations",
+  "company": "ShopKart",
+  "location": "Bengaluru",
+  "remote": false,
+  "skills": [
+   "python",
+   "pytorch",
+   "recommender",
+   "ranking",
+   "embeddings",
+   "sql"
+  ],
+  "description": "Train and serve recommendation and ranking models using embeddings over millions of products.",
+  "salary_lpa": 28,
+  "posted": "2026-11-05"
+ },
+ {
+  "id": "j04",
+  "title": "Search Engineer",
+  "company": "FindIt",
+  "location": "Gurugram",
+  "remote": true,
+  "skills": [
+   "python",
+   "elasticsearch",
+   "bm25",
+   "vector search",
+   "ranking"
+  ],
+  "description": "Improve relevance of a large search index with BM25, vector search and learning to rank. Index changes constantly.",
+  "salary_lpa": 24,
+  "posted": "2026-11-18"
+ },
+ {
+  "id": "j05",
+  "title": "Frontend Engineer (React)",
+  "company": "PixelWorks",
+  "location": "Pune",
+  "remote": false,
+  "skills": [
+   "react",
+   "typescript",
+   "css",
+   "javascript"
+  ],
+  "description": "Build polished interfaces in React and TypeScript with strong design sense.",
+  "salary_lpa": 16,
+  "posted": "2026-10-28"
+ },
+ {
+  "id": "j06",
+  "title": "Data Analyst",
+  "company": "Insightly",
+  "location": "Mumbai",
+  "remote": false,
+  "skills": [
+   "sql",
+   "tableau",
+   "excel"
+  ],
+  "description": "Turn business questions into SQL analysis and Tableau dashboards for leadership.",
+  "salary_lpa": 10,
+  "posted": "2026-11-02"
+ },
+ {
+  "id": "j07",
+  "title": "DevOps Engineer",
+  "company": "CloudMint",
+  "location": "Hyderabad",
+  "remote": false,
+  "skills": [
+   "kubernetes",
+   "terraform",
+   "aws",
+   "docker",
+   "ci cd"
+  ],
+  "description": "Run Kubernetes clusters, Terraform infrastructure and CI/CD pipelines on AWS.",
+  "salary_lpa": 22,
+  "posted": "2026-11-12"
+ },
+ {
+  "id": "j08",
+  "title": "Generative AI Engineer (RAG)",
+  "company": "DocuMind",
+  "location": "Remote",
+  "remote": true,
+  "skills": [
+   "python",
+   "rag",
+   "llm",
+   "embeddings",
+   "langchain",
+   "evals"
+  ],
+  "description": "Build retrieval augmented generation pipelines over documents, with embeddings, vector db and LLM evals.",
+  "salary_lpa": 26,
+  "posted": "2026-11-22"
+ },
+ {
+  "id": "j09",
+  "title": "iOS Developer",
+  "company": "AppForge",
+  "location": "Bengaluru",
+  "remote": false,
+  "skills": [
+   "swift"
+  ],
+  "description": "Build native iOS apps in Swift for millions of users.",
+  "salary_lpa": 20,
+  "posted": "2026-10-30"
+ },
+ {
+  "id": "j10",
+  "title": "Data Scientist (NLP)",
+  "company": "LexiAI",
+  "location": "Gurugram",
+  "remote": false,
+  "skills": [
+   "python",
+   "nlp",
+   "pytorch"
+  ],
+  "description": "Fine tune transformer models for text classification and information extraction.",
+  "salary_lpa": 24,
+  "posted": "2026-11-08"
+ },
+ {
+  "id": "j11",
+  "title": "Full Stack Engineer",
+  "company": "Hirely",
+  "location": "Remote",
+  "remote": true,
+  "skills": [
+   "nextjs",
+   "nodejs",
+   "postgresql",
+   "typescript",
+   "react"
+  ],
+  "description": "Ship features end to end across Next.js frontend and Node APIs backed by PostgreSQL.",
+  "salary_lpa": 20,
+  "posted": "2026-11-15"
+ },
+ {
+  "id": "j12",
+  "title": "Android Developer",
+  "company": "DroidLab",
+  "location": "Noida",
+  "remote": false,
+  "skills": [
+   "kotlin",
+   "java"
+  ],
+  "description": "Build Android apps in Kotlin with modern architecture.",
+  "salary_lpa": 15,
+  "posted": "2026-10-25"
+ },
+ {
+  "id": "j13",
+  "title": "AI Product Engineer Intern",
+  "company": "Promptly",
+  "location": "Bengaluru",
+  "remote": true,
+  "skills": [
+   "python",
+   "llm",
+   "prompt engineering",
+   "structured outputs",
+   "rest"
+  ],
+  "description": "Prototype LLM features with prompt engineering, structured outputs and tool use, then ship them behind APIs.",
+  "salary_lpa": 8,
+  "posted": "2026-11-24"
+ },
+ {
+  "id": "j14",
+  "title": "Data Engineer",
+  "company": "Streamline",
+  "location": "Noida",
+  "remote": false,
+  "skills": [
+   "python",
+   "spark",
+   "airflow",
+   "sql"
+  ],
+  "description": "Build ETL pipelines with Spark and Airflow feeding analytics warehouses.",
+  "salary_lpa": 21,
+  "posted": "2026-11-01"
+ },
+ {
+  "id": "j15",
+  "title": "QA Automation Engineer",
+  "company": "TestHive",
+  "location": "Pune",
+  "remote": false,
+  "skills": [
+   "selenium",
+   "java"
+  ],
+  "description": "Automate regression suites with Selenium and Java.",
+  "salary_lpa": 12,
+  "posted": "2026-10-20"
+ },
+ {
+  "id": "j16",
+  "title": "Backend Engineer (Go)",
+  "company": "Gophr",
+  "location": "Bengaluru",
+  "remote": false,
+  "skills": [
+   "go",
+   "grpc",
+   "kafka"
+  ],
+  "description": "Build high throughput Go services with gRPC and Kafka.",
+  "salary_lpa": 26,
+  "posted": "2026-11-09"
+ },
+ {
+  "id": "j17",
+  "title": "MLOps Engineer",
+  "company": "ModelOps",
+  "location": "Remote",
+  "remote": true,
+  "skills": [
+   "python",
+   "mlflow",
+   "docker",
+   "kubernetes"
+  ],
+  "description": "Deploy and monitor machine learning models with MLflow, Docker and Kubernetes.",
+  "salary_lpa": 25,
+  "posted": "2026-11-14"
+ },
+ {
+  "id": "j18",
+  "title": "Software Engineer (Django)",
+  "company": "EduStack",
+  "location": "Gurugram",
+  "remote": false,
+  "skills": [
+   "python",
+   "django",
+   "sql",
+   "rest"
+  ],
+  "description": "Build REST APIs in Django for an education platform backed by SQL.",
+  "salary_lpa": 14,
+  "posted": "2026-11-16"
+ },
+ {
+  "id": "j19",
+  "title": "LLM Evaluation Engineer",
+  "company": "EvalLabs",
+  "location": "Remote",
+  "remote": true,
+  "skills": [
+   "python",
+   "llm",
+   "evals"
+  ],
+  "description": "Design evaluation harnesses, golden datasets and LLM judges to measure and improve model output quality.",
+  "salary_lpa": 23,
+  "posted": "2026-11-21"
+ },
+ {
+  "id": "j20",
+  "title": "Recommendation Systems Intern",
+  "company": "Reelz",
+  "location": "Bengaluru",
+  "remote": true,
+  "skills": [
+   "python",
+   "recommender",
+   "embeddings",
+   "sql"
+  ],
+  "description": "Build personalised recommendation features using embeddings and collaborative filtering for a video app.",
+  "salary_lpa": 7,
+  "posted": "2026-11-19"
+ },
+ {
+  "id": "j21",
+  "title": "Cybersecurity Analyst",
+  "company": "SecureNet",
+  "location": "Mumbai",
+  "remote": false,
+  "skills": [
+   "siem",
+   "networking"
+  ],
+  "description": "Monitor threats and respond to incidents in a SOC.",
+  "salary_lpa": 14,
+  "posted": "2026-10-22"
+ },
+ {
+  "id": "j22",
+  "title": "Embedded Systems Engineer",
+  "company": "Chipwise",
+  "location": "Hyderabad",
+  "remote": false,
+  "skills": [
+   "c",
+   "rtos"
+  ],
+  "description": "Write firmware in C for microcontrollers running an RTOS.",
+  "salary_lpa": 17,
+  "posted": "2026-10-18"
+ },
+ {
+  "id": "j23",
+  "title": "Backend Engineer (Node.js)",
+  "company": "Cartly",
+  "location": "Gurugram",
+  "remote": false,
+  "skills": [
+   "nodejs",
+   "javascript",
+   "mongodb",
+   "rest"
+  ],
+  "description": "Build Node.js and Express services on MongoDB for an ecommerce platform.",
+  "salary_lpa": 15,
+  "posted": "2026-11-06"
+ },
+ {
+  "id": "j24",
+  "title": "Conversational AI Engineer",
+  "company": "ChatBridge",
+  "location": "Gurugram",
+  "remote": true,
+  "skills": [
+   "python",
+   "llm",
+   "agents",
+   "fastapi",
+   "redis"
+  ],
+  "description": "Build conversational agents with memory and tool use, served via FastAPI and Redis.",
+  "salary_lpa": 22,
+  "posted": "2026-11-23"
+ },
+ {
+  "id": "j01-dup",
+  "title": "Software Engineer Intern (LLM Agents)",
+  "company": "Aria AI",
+  "location": "Gurugram",
+  "remote": true,
+  "skills": [
+   "python",
+   "llm",
+   "agents",
+   "fastapi"
+  ],
+  "description": "Duplicate listing.",
+  "salary_lpa": 9,
+  "posted": "2026-11-20"
+ }
+]
