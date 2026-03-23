@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobMatch: find roles that fit your skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // If the UI is hosted separately from the API, set this to the API origin, e.g. "https://jobmatch.onrender.com"
+  window.JOBMATCH_API = "";
+</script>
+<style>
+:root{
+  --bg:#EEF1F5; --panel:#FFFFFF; --ink:#101828; --muted:#566074; --line:#D9DFE8; --line-strong:#B9C2D0;
+  --accent:#3340F5; --accent-ink:#FFFFFF; --accent-soft:#E8EAFF;
+  --have:#0E7C66; --have-soft:#DDF3EC; --warn:#B42318; --warn-soft:#FDECEA;
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* shell */
+.app{height:100%;display:flex;flex-direction:column;max-width:1500px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12.5px;padding:3px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--muted);background:var(--panel)}
+.pill.on{border-color:var(--have);color:var(--have);background:var(--have-soft)}
+.tabs{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr) 360px;gap:14px;padding-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:0;display:flex;flex-direction:column}
+.panel>.body{overflow:auto;padding:16px;flex:1;min-height:0}
+.panel>.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;margin:0;font-weight:650;letter-spacing:-.005em}
+h3{font-size:13px;margin:18px 0 8px;font-weight:600;color:var(--muted)}
+
+/* controls */
+label.f{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+textarea,input[type=text],input[type=number],input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:#fff}
+textarea{resize:vertical;min-height:140px;line-height:1.45}
+.btn{border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:550}
+.btn:hover{background:#F6F8FB}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#2531DB}
+.btn.small{padding:4px 10px;font-size:13px}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hint{color:var(--muted);font-size:13px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}
+
+/* profile */
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.facts dt{color:var(--muted)} .facts dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 9px;border-radius:6px;background:var(--have-soft);color:#095544}
+.chip.q{background:#fff;border:1px solid var(--line-strong);color:var(--ink);cursor:pointer}
+.chip.q:hover{background:var(--accent-soft);border-color:var(--accent)}
+
+/* matches */
+.search{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.toggle{flex:none;display:flex;gap:4px;padding:3px;background:var(--bg);border-radius:8px}
+.toggle button{white-space:nowrap;border:0;background:none;padding:4px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:550;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.job{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.job.open{border-color:var(--accent)}
+.job-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.job-title{font-weight:650;font-size:16px;letter-spacing:-.01em;margin:0;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.job-title:hover{color:var(--accent)}
+.meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.fit{font-size:13px;color:var(--muted);margin:12px 0 6px}
+.fit b{color:var(--have);font-weight:650}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.sk{font-size:13px;padding:2px 9px;border-radius:6px;border:1px dashed var(--line-strong);color:var(--muted)}
+.sk.have{background:var(--have);border:1px solid var(--have);color:#fff}
+.why{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.desc{margin:12px 0 0;font-size:14px;max-width:70ch}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.empty{padding:36px 8px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* chat */
+.chat-log{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:9px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:3px}
+.msg.bot{align-self:flex-start;background:var(--bg);border-bottom-left-radius:3px}
+.tool{font-size:12.5px;color:var(--muted);margin-top:6px;white-space:normal}
+.msg .link{font-size:12.5px;margin-top:6px;display:inline-block}
+.compose{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.typing{color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 14px;border-radius:8px;font-size:14px;z-index:9;max-width:90vw}
+.toast.err{background:var(--warn)}
+
+@media (max-width:1100px){ main{grid-template-columns:300px minmax(0,1fr)} #chatPanel{grid-column:1/-1;height:420px} .app{height:auto;min-height:100%} main{overflow:visible} }
+@media (max-width:760px){
+  .app{padding:0 10px}
+  .status .pill:nth-child(3){display:none}
+  .tabs{display:flex;gap:4px;padding:3px;background:#E1E6EE;border-radius:10px;margin-bottom:10px}
+  .tabs button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font-weight:600;color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
+  main{display:block}
+  main>.panel{display:none;height:calc(100vh - 170px);min-height:420px}
+  main[data-view=profile] #profilePanel,main[data-view=matches] #matchesPanel,main[data-view=chat] #chatPanel{display:flex}
+  #chatPanel{height:calc(100vh - 170px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Job<span>Match</span></div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
+    <button role="tab" data-tab="matches" aria-selected="true">Matches</button>
+    <button role="tab" data-tab="chat" aria-selected="false">Agent</button>
+  </div>
+
+  <main id="main" data-view="matches">
+    <!-- PROFILE -->
+    <section class="panel" id="profilePanel" aria-label="Your profile">
+      <div class="head"><h2>Your profile</h2><button class="link hint" id="sampleBtn" type="button">Use a sample resume</button></div>
+      <div class="body">
+        <label class="f" for="resume">Paste your resume</label>
+        <textarea id="resume" placeholder="Name, education, experience, projects and skills. Plain text works best."></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="analyzeBtn" type="button">Analyze resume</button>
+        </div>
+        <div id="profileOut"></div>
+
+        <h3>Preferences</h3>
+        <form id="prefs" autocomplete="off">
+          <label class="f" for="locs">Preferred cities</label>
+          <input type="text" id="locs" placeholder="Gurugram, Bengaluru">
+          <label class="check"><input type="checkbox" id="remote"> Only show remote-friendly roles</label>
+          <label class="f" for="minsal">Minimum salary (LPA)</label>
+          <input type="number" id="minsal" min="0" step="1" placeholder="e.g. 10">
+          <div class="row" style="margin-top:12px"><button class="btn" type="submit">Save preferences</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MATCHES -->
+    <section class="panel" id="matchesPanel" aria-label="Job matches">
+      <div class="head">
+        <h2 id="matchTitle">Matches</h2>
+        <div class="toggle" role="group" aria-label="Which jobs to show">
+          <button type="button" id="showAll" aria-pressed="true">Matches</button>
+          <button type="button" id="showSaved" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+        </div>
+      </div>
+      <form class="search" id="searchForm" role="search">
+        <label class="sr" for="q">Search jobs</label>
+        <input type="search" id="q" placeholder="Try: LLM agents, recommender systems, React">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div class="body" id="results"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="panel" id="chatPanel" aria-label="Career agent chat">
+      <div class="head"><h2>Career agent</h2></div>
+      <div class="body" id="chatBody" aria-live="polite"><div class="chat-log" id="chatLog"></div></div>
+      <form class="compose" id="chatForm">
+        <div class="chips" id="suggest"></div>
+        <div class="row">
+          <label class="sr" for="chatIn">Message the agent</label>
+          <input type="text" id="chatIn" placeholder="Ask for roles, save a job, or draft a note" autocomplete="off">
+          <button class="btn primary" id="sendBtn" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+<div id="toastHost" aria-live="assertive"></div>
+
+<script>
+"use strict";
+const API = (window.JOBMATCH_API || "").replace(/\/$/, "");
+const SAMPLE = `Aarav Mehta
+B.Tech in Computer Science, 2026. Gurugram.
+Built a RAG chatbot with embeddings and FastAPI that answers questions over college notes (about 300 users).
+Used prompt engineering, tool use and structured outputs with Pydantic. Wrote a small eval set to compare prompts.
+Skills: Python, FastAPI, PostgreSQL, SQL, Docker, LLM, RAG, embeddings, agents.`;
+
+/* ---------- tiny helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)); }
+  return e;
+};
+function uid() {
+  try {
+    let id = localStorage.getItem("jm_uid");
+    if (!id) { id = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("jm_uid", id); }
+    return id;
+  } catch { return "u_session_" + Math.random().toString(36).slice(2, 8); }
+}
+const USER = uid();
+let toastTimer;
+function toast(msg, err = false) {
+  const host = $("toastHost"); host.replaceChildren(h("div", { class: "toast" + (err ? " err" : "") }, msg));
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => host.replaceChildren(), 3500);
+}
+async function api(path, opts = {}) {
+  let res;
+  try {
+    res = await fetch(API + path, { headers: { "content-type": "application/json" }, ...opts });
+  } catch { throw new Error("Can't reach the server. Check your connection and try again."); }
+  if (!res.ok) {
+    let detail = ""; try { detail = (await res.json()).detail; } catch {}
+    throw new Error(typeof detail === "string" && detail ? detail : `Request failed (${res.status}).`);
+  }
+  return res.json();
+}
+const post = (path, body) => api(path, { method: "POST", body: JSON.stringify(body) });
+
+/* ---------- state ---------- */
+const state = { results: [], saved: [], savedJobs: [], memory: {}, query: "", view: "matches", open: null, loading: false };
+
+/* ---------- status ---------- */
+async function loadStatus() {
+  try {
+    const s = await api("/health");
+    $("status").replaceChildren(
+      h("span", { class: "pill" }, `${s.jobs} jobs indexed`),
+      h("span", { class: "pill" + (s.llm ? " on" : "") }, s.llm ? "Claude agent on" : "Offline agent"),
+      h("span", { class: "pill" }, `Embeddings: ${s.embedder}`));
+  } catch (e) { $("status").replaceChildren(h("span", { class: "pill" }, "Server unreachable")); }
+}
+
+/* ---------- profile ---------- */
+function renderProfile() {
+  const p = state.memory.profile, out = $("profileOut");
+  if (!p) { out.replaceChildren(h("p", { class: "hint", style: "margin-top:12px" }, "Analyze your resume to personalize your matches. Your skills decide which jobs rank first.")); return; }
+  out.replaceChildren(
+    h("h3", {}, "What we found"),
+    h("dl", { class: "facts" },
+      p.name && [h("dt", {}, "Name"), h("dd", {}, p.name)],
+      p.education && [h("dt", {}, "Education"), h("dd", {}, p.education)],
+      p.years_experience ? [h("dt", {}, "Experience"), h("dd", {}, `${p.years_experience} years`)] : null,
+      p.locations?.length ? [h("dt", {}, "Cities"), h("dd", {}, p.locations.join(", "))] : null),
+    h("h3", {}, `Skills (${p.skills.length})`),
+    p.skills.length ? h("div", { class: "chips" }, p.skills.map((s) => h("span", { class: "chip" }, s)))
+      : h("p", { class: "hint" }, "No known skills detected. Add a skills line to your resume."),
+    ...(p.target_roles?.length ? [h("h3", {}, "Roles that fit"), h("div", { class: "chips" },
+      p.target_roles.map((r) => h("button", { class: "chip q", type: "button", onclick: () => { $("q").value = r; runSearch(r); } }, r)))] : []));
+}
+function fillPrefs() {
+  const pr = state.memory.preferences || {};
+  $("locs").value = (pr.locations || state.memory.profile?.locations || []).join(", ");
+  $("remote").checked = !!pr.remote_only;
+  $("minsal").value = pr.min_salary_lpa ?? "";
+}
+async function analyze() {
+  const text = $("resume").value.trim();
+  if (text.length < 30) return toast("Paste a longer resume (a few lines at least).", true);
+  const btn = $("analyzeBtn"); btn.disabled = true; btn.textContent = "Analyzing…";
+  try {
+    const profile = await post("/resume", { user_id: USER, text });
+    state.memory.profile = profile; renderProfile(); fillPrefs();
+    const q = [...profile.target_roles.slice(0, 1), ...profile.skills.slice(0, 6)].join(" ") || "software engineer";
+    $("q").value = q; await runSearch(q); setView("matches");
+    toast("Resume analyzed. Matches updated.");
+  } catch (e) { toast(e.message, true); } finally { btn.disabled = false; btn.textContent = "Analyze resume"; }
+}
+$("prefs").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  try {
+    const sal = $("minsal").value;
+    const prefs = await post("/preferences", {
+      user_id: USER, locations: $("locs").value.split(",").map((s) => s.trim()).filter(Boolean),
+      remote_only: $("remote").checked, min_salary_lpa: sal === "" ? null : Number(sal) });
+    state.memory.preferences = prefs; toast("Preferences saved.");
+    if (state.query) runSearch(state.query);
+  } catch (e) { toast(e.message, true); }
+});
+
+/* ---------- matches ---------- */
+function jobCard(j) {
+  const have = new Set((j.matched_skills || []).map((s) => s.toLowerCase()));
+  const isSaved = state.saved.includes(j.id), open = state.open === j.id;
+  const matchedN = j.skills.filter((s) => have.has(s.toLowerCase())).length;
+  const hasProfile = !!state.memory.profile?.skills?.length;
+  return h("li", { class: "job" + (open ? " open" : ""), "data-id": j.id },
+    h("div", { class: "job-top" },
+      h("div", {},
+        h("button", { class: "job-title", type: "button", "aria-expanded": String(open), onclick: () => toggleOpen(j.id) }, j.title),
+        h("div", { class: "meta" }, [j.company, j.location, j.remote ? "Remote friendly" : null, j.salary_lpa ? `₹${j.salary_lpa} LPA` : null].filter(Boolean).join(" · "))),
+      h("button", { class: "btn small" + (isSaved ? " saved" : ""), type: "button", "aria-pressed": String(isSaved), onclick: () => toggleSave(j) }, isSaved ? "Saved" : "Save")),
+    j.skills.length ? [
+      h("div", { class: "fit" }, hasProfile ? h("span", {}, h("b", {}, `You have ${matchedN} of ${j.skills.length}`), " required skills") : "Required skills (add your resume to see your fit)"),
+      h("div", { class: "skills", "aria-label": "Required skills" }, j.skills.map((s) =>
+        h("span", { class: "sk" + (have.has(s.toLowerCase()) ? " have" : ""), title: have.has(s.toLowerCase()) ? "You have this" : "Not on your resume" }, s)))] : null,
+    extraWhy(j) ? h("p", { class: "why" }, extraWhy(j)) : null,
+    open ? [h("p", { class: "desc" }, j.description),
+      h("div", { class: "actions" }, h("button", { class: "btn small", type: "button", onclick: () => askAgent(`cover note for ${j.id}`) }, "Draft a cover note"))] : null);
+}
+function extraWhy(j) {
+  const skip = /^(Matches your skills|Remote friendly)/;
+  return (j.why || []).filter((w) => !skip.test(w)).join(". ");
+}
+function renderResults() {
+  const box = $("results"), showSaved = state.view === "saved";
+  const list = showSaved ? state.savedJobs : state.results;
+  $("savedCount").textContent = state.saved.length;
+  $("showAll").setAttribute("aria-pressed", String(!showSaved)); $("showSaved").setAttribute("aria-pressed", String(showSaved));
+  $("matchTitle").textContent = showSaved ? "Saved jobs" : state.query ? `Matches for “${state.query}”` : "Matches";
+  if (state.loading) return box.replaceChildren(h("p", { class: "empty" }, "Searching…"));
+  if (!list.length) {
+    return box.replaceChildren(h("div", { class: "empty" },
+      h("strong", {}, showSaved ? "No saved jobs yet" : state.query ? "No matches for that search" : "Start with your resume or a search"),
+      showSaved ? "Use Save on a match to keep it here." : state.query ? "Try fewer words, or a skill like “python” or “react”." : "Analyze your resume on the left, or search for a role or skill above."));
+  }
+  box.replaceChildren(h("ul", { class: "list" }, list.map(jobCard)));
+}
+async function runSearch(q) {
+  q = (q || "").trim(); if (!q) return;
+  state.query = q; state.loading = true; state.view = "matches"; renderResults();
+  try { state.results = await api(`/search?q=${encodeURIComponent(q)}&user_id=${USER}&limit=10`); state.open = null; }
+  catch (e) { state.results = []; toast(e.message, true); }
+  state.loading = false; renderResults();
+}
+$("searchForm").addEventListener("submit", (e) => { e.preventDefault(); runSearch($("q").value); });
+$("showAll").onclick = () => { state.view = "matches"; renderResults(); };
+$("showSaved").onclick = async () => { state.view = "saved"; await refreshSaved(); renderResults(); };
+
+async function toggleOpen(id) {
+  state.open = state.open === id ? null : id; renderResults();
+  if (state.open) post("/events", { user_id: USER, job_id: id, kind: "click" }).catch(() => {});
+}
+async function toggleSave(j) {
+  const was = state.saved.includes(j.id);
+  try {
+    const r = was ? await api(`/save?user_id=${USER}&job_id=${j.id}`, { method: "DELETE" }) : await post("/save", { user_id: USER, job_id: j.id });
+    state.saved = r.saved; await refreshSaved(); renderResults(); toast(was ? "Removed from saved." : "Saved.");
+  } catch (e) { toast(e.message, true); }
+}
+async function refreshSaved() {
+  try { state.savedJobs = (await api(`/users/${USER}/saved`)).map((j) => ({ ...j, matched_skills: matchedFor(j), why: [] })); } catch {}
+}
+function matchedFor(j) {
+  const mine = new Set((state.memory.profile?.skills || []).map((s) => s.toLowerCase()));
+  return j.skills.filter((s) => mine.has(s.toLowerCase()));
+}
+
+/* ---------- chat ---------- */
+const chat = [];
+function renderChat() {
+  const log = $("chatLog");
+  log.replaceChildren(...chat.map((m) => h("div", { class: "msg " + (m.role === "user" ? "user" : "bot") },
+    m.text,
+    m.tools?.length ? h("div", { class: "tool" }, "Used: " + [...new Set(m.tools)].join(", ")) : null,
+    m.role === "bot" && m.copy ? h("button", { class: "link", type: "button", onclick: () => navigator.clipboard?.writeText(m.text).then(() => toast("Copied.")) }, "Copy") : null)),
+    ...(state.typing ? [h("div", { class: "typing" }, "Agent is working…")] : []));
+  const body = $("chatBody"); body.scrollTop = body.scrollHeight;
+}
+async function askAgent(text) {
+  text = (text || "").trim(); if (!text || state.typing) return;
+  setView("chat"); chat.push({ role: "user", text }); state.typing = true; renderChat();
+  try {
+    const r = await post("/chat", { user_id: USER, message: text });
+    const tools = r.tool_calls.map((t) => t.tool);
+    chat.push({ role: "bot", text: r.reply, tools, copy: /cover note|Hi .* team/i.test(r.reply) || tools.includes("draft_cover_note") });
+    if (tools.some((t) => ["save_job", "update_preferences"].includes(t))) await syncMemory();
+    if (tools.includes("update_preferences")) fillPrefs();
+    if (tools.includes("search_jobs") && !tools.includes("draft_cover_note")) {
+      const q = state.query || text; await runSearch(q);   // refresh matches with the new preferences
+    }
+  } catch (e) { chat.push({ role: "bot", text: e.message }); }
+  state.typing = false; renderChat();
+}
+$("chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("chatIn").value; $("chatIn").value = ""; askAgent(v); });
+function renderSuggest() {
+  $("suggest").replaceChildren(...["Remote roles", "Above 15 LPA", "Roles in Gurugram", "Recommend jobs"].map((t) =>
+    h("button", { class: "chip q", type: "button", onclick: () => askAgent(t) }, t)));
+}
+
+/* ---------- layout (mobile tabs) ---------- */
+function setView(v) {
+  if (!["profile", "matches", "chat"].includes(v)) return;
+  $("main").dataset.view = v;
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === v)));
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.tab)));
+$("sampleBtn").onclick = () => { $("resume").value = SAMPLE; $("resume").focus(); };
+$("analyzeBtn").onclick = analyze;
+
+/* ---------- boot ---------- */
+async function syncMemory() {
+  try { const m = await api(`/users/${USER}/memory`); state.memory = m.memory; state.saved = m.saved; } catch {}
+  renderProfile(); renderResults();
+}
+(async function init() {
+  renderSuggest(); renderChat(); loadStatus();
+  chat.push({ role: "bot", text: "Hi, I’m your career agent. Paste your resume on the left, then ask me for roles, tell me your preferences (“remote, above 15 LPA”), save jobs, or ask for a cover note." }); renderChat();
+  await syncMemory(); fillPrefs();
+  const p = state.memory.profile;
+  if (p?.skills?.length) { const q = [...(p.target_roles || []).slice(0, 1), ...p.skills.slice(0, 6)].join(" "); $("q").value = q; runSearch(q); }
+  else renderResults();
+})();
+</script>
+</body>
+</html>
