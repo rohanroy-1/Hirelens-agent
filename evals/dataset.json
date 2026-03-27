@@ -1,0 +1,59 @@
+[
+ {
+  "name": "llm_backend_intern",
+  "resume": "Aarav Mehta\nB.Tech CS. Built a RAG chatbot with embeddings and FastAPI, used prompt engineering and tool use, structured outputs with Pydantic. Python, Docker. Gurugram.",
+  "query": "LLM agents RAG prompt engineering Python backend internship",
+  "relevant": {
+   "j01": 2,
+   "j24": 2,
+   "j08": 2,
+   "j13": 2,
+   "j19": 1,
+   "j02": 1,
+   "j10": 1
+  }
+ },
+ {
+  "name": "recsys_search",
+  "resume": "Isha Rao\nB.Tech. Built a movie recommender with embeddings and ranking, plus Elasticsearch BM25 search. Python, SQL. Bengaluru.",
+  "query": "recommender system ranking embeddings semantic search",
+  "relevant": {
+   "j03": 2,
+   "j04": 2,
+   "j20": 2,
+   "j08": 1,
+   "j01": 1
+  }
+ },
+ {
+  "name": "backend_devops",
+  "resume": "Kabir Singh\nB.E. 2 years building REST APIs with Django and PostgreSQL, deployed with Docker and AWS. Python, SQL.",
+  "query": "Python backend APIs Django PostgreSQL Docker AWS",
+  "relevant": {
+   "j02": 2,
+   "j18": 2,
+   "j07": 1,
+   "j17": 1,
+   "j11": 1
+  }
+ },
+ {
+  "name": "frontend",
+  "resume": "Meera Nair\nB.Tech. Built dashboards in React and TypeScript with Next.js and CSS.",
+  "query": "React TypeScript Next.js frontend",
+  "relevant": {
+   "j05": 2,
+   "j11": 2
+  }
+ },
+ {
+  "name": "data_analyst",
+  "resume": "Rohan Das\nBSc Statistics. SQL, Tableau and Excel dashboards, some Airflow and Spark ETL in Python.",
+  "query": "SQL Tableau analytics dashboards ETL",
+  "relevant": {
+   "j06": 2,
+   "j14": 2,
+   "j10": 1
+  }
+ }
+]
